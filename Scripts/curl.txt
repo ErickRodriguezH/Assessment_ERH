@@ -1,0 +1,24 @@
+#!/bin/bash
+BASE_URL="http://localhost:8080/api/customers"
+
+echo "▶️ First 5 customers"
+curl -s "$BASE_URL?limit=5&offset=0" | jq .
+
+echo "▶️ Search Customer ID"
+curl -s "$BASE_URL/fetch/CUST001" | jq .
+---------------------------------------
+#!/bin/bash
+docker exec -i kafka \
+  /opt/bitnami/kafka/bin/kafka-console-producer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic customer-topic <<EOF
+{"customerSk": 1, "customerId": "CUST001", "firstName": "Erick", "lastName": "Rodriguez"}
+EOF
+------------------------------------
+consume_messages.sh
+#!/bin/bash
+docker exec -i kafka \
+  /opt/bitnami/kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic customer-topic \
+  --from-beginning --group smoke-test

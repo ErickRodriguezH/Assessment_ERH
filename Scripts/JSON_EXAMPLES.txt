@@ -1,0 +1,18 @@
+{
+  "customerSk": 1,
+  "customerId": "CUST001",
+  "firstName": "Erick",
+  "lastName": "Rodriguez",
+  "address": {
+    "caAddressSk": 100,
+    "caAddressId": "ADDR001",
+    "caStreetNumber": "123",
+    "caStreetName": "Main",
+    "caStreetType": "St",
+    "caSuiteNumber": "12B",
+    "caCity": "CDMX",
+    "caState": "MX",
+    "caZip": "01000",
+    "caCountry": "Mexico"
+  }
+}

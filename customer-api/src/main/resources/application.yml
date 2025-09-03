@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+app:
+  kafka:
+    topic: customer-topic
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+  data:
+    jdbc:
+      repositories:
+        enabled: false
+
+
+  datasource:
+    driver-class-name: net.snowflake.client.jdbc.SnowflakeDriver
+    # Se Usan variables de entorno para no guardar credenciales en git
+    url: jdbc:snowflake://boc27864.us-east-1.snowflakecomputing.com/?warehouse=COMPUTE_WH&db=SNOWFLAKE_SAMPLE_DATA&schema=TPCDS_SF100TCL&role=PUBLIC&JDBC_QUERY_RESULT_FORMAT=JSON
+    username: ERICKRH
+    password: VM9kYH53ppcF4sh
+    hikari:
+      maximum-pool-size: 2
